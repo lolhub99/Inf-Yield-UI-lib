@@ -1,0 +1,45 @@
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/lolhub99/Inf-Yield-UI-lib/refs/heads/main/Source"))()
+local player = game:GetService("Players").LocalPlayer
+
+local Window = Library:CreateWindow({Title = "Meu Hub v1.0", Prefix = ";"})
+
+-- Comandos (lista principal + barra de comando)
+Window:AddCommand({
+	Name = "ola",
+	Aliases = {"hi"},
+	Args = "[nome]",
+	Description = "Mostra uma saudação",
+	Callback = function(args)
+		Window:Notify("Olá", "Oi, " .. (args[1] or player.Name) .. "!")
+	end,
+})
+
+Window:AddCommand({
+	Name = "fov",
+	Args = "[numero]",
+	Description = "Muda o campo de visão",
+	Callback = function(args)
+		workspace.CurrentCamera.FieldOfView = tonumber(args[1]) or 70
+	end,
+})
+
+-- Botões e controles (painel da engrenagem)
+Window:AddButton({Text = "Testar notificação", Callback = function()
+	Window:Notify("Teste", "Funcionando")
+end})
+
+Window:AddSlider({Text = "FOV", Min = 40, Max = 120, Default = 70, Callback = function(v)
+	workspace.CurrentCamera.FieldOfView = v
+end})
+
+Window:AddTextbox({Text = "Mensagem", Callback = function(text, enter)
+	if enter then Window:Notify("Você digitou", text) end
+end})
+
+Window:AddButton({Text = "Tema azul", Callback = function()
+	Window:SetTheme({shade1 = Color3.fromRGB(20, 28, 45), shade2 = Color3.fromRGB(30, 42, 66)})
+end})
+
+Window:AddButton({Text = "Fechar UI", Callback = function()
+	Window:Destroy()
+end})
